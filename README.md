@@ -75,18 +75,18 @@ Los diagramas se incluyen en formato **MDJ**, como proyectos editables para abri
 
 ## Ejecución del proyecto
 
-Se requiere Python 3 para ejecutar los archivos.
+Se requiere Python para ejecutar los archivos.
 
 **Implementación principal (ejemplos del enunciado):**
 
 ```bash
-python sistema_noticias_observer_comentado.py
+Ejercicio Sistema Noticias Observer.py
 ```
 
 **Demostración ampliada (cuatro reporteros):**
 
 ```bash
-python sistema_noticias_observer_todos_los_reporteros.py
+Ejercico Sistema Noticias Observer de todos los reporteros.py
 ```
 
 Ambas versiones permiten comprobar la distribución de noticias hacia los tres canales mediante el patrón Observer.
