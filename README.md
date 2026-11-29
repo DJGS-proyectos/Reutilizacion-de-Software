@@ -1,61 +1,92 @@
-# Actividad: Patrones de creación
+# Laboratrio: Patrones de comportamiento
 
-Repositorio de la actividad 1 **Patrones de creación**, de la asignatura **Reutilización de Software**.
+Repositorio del Laboratorio **Patrones de comportamiento**, de la asignatura **Reutilización de Software**.
 
-El trabajo analiza y aplica un patrón de diseño creacional para construir un sistema que procesa informes según su categoría y tipo. La implementación se realiza en **Python**.
+El trabajo analiza y aplica un patrón de diseño de comportamiento para desarrollar un sistema de noticias que distribuye publicaciones de varios reporteros a diferentes canales de comunicación. La implementación se realiza en **Python**, utilizando el patrón **Observer (Observador)**.
 
 ## Contenido de la actividad
 
 ### Ejercicio 1. Análisis del patrón
 
-Se analiza la problemática de desarrollar el sistema sin un patrón de diseño y se justifican las ventajas e inconvenientes del patrón seleccionado. Se explica cómo el patrón organiza la creación de objetos y facilita futuras ampliaciones.
+Se analiza la problemática de implementar el sistema sin un patrón de diseño y se comparan las ventajas e inconvenientes de utilizar Observer.
 
-### Ejercicio 2. Implementación de Abstract Factory
+Se estudian aspectos como:
 
-Se desarrolla la solución inicial aplicando el patrón **Abstract Factory**.
+- Acoplamiento entre el sistema central y los canales de difusión.
+- Incorporación de nuevos observadores.
+- Separación de responsabilidades.
+- Mantenimiento y pruebas.
+- Gestión de suscripciones y notificaciones.
 
-Categorías iniciales:
-- `ENTRADA`
-- `SALIDA`
+Se justifica la elección de Observer frente a otros patrones de comportamiento, teniendo en cuenta las necesidades del sistema.
 
-Tipos de informe:
-- `FACTURA`
-- `COMPRA`
+### Ejercicio 2. Diseño e implementación de Observer
 
-Los archivos siguen la convención `CAT_TIPO_nombre.txt`. Ejemplos:
-- `ENT_FAC_001.txt`
-- `ENT_COM_001.txt`
-- `SAL_FAC_001.txt`
-- `SAL_COM_001.txt`
+Se desarrolla la solución aplicando el patrón **Observer**, mediante una estructura que permite distribuir automáticamente las noticias publicadas por los reporteros a los canales suscritos.
 
-Se definen las factorías, los productos abstractos y concretos, y el procesador que utiliza las factorías para procesar cada informe.
+**Componentes principales:**
 
-### Ejercicio 3. Evolución del sistema
+- `Noticia`: estructura inmutable que contiene el nombre del reportero y el contenido publicado.
+- `Suscriptor`: abstracción que define el método `actualizar(noticia)`.
+- `CanalWeb`: observador concreto que muestra las noticias en la web.
+- `CanalTV`: observador concreto que muestra las noticias en televisión.
+- `NotificacionApp`: observador concreto que muestra las notificaciones en la aplicación.
+- `Reportero`: sujeto que administra suscriptores y los notifica al publicar una noticia.
+- `SistemaNoticias`: configura los cuatro reporteros y registra en cada uno los tres observadores.
 
-Se amplía la solución inicial en dos etapas:
+**Funcionamiento:**
 
-**A. Incorporación de la categoría MIXTA**
+Cada reportero mantiene su propia lista de suscriptores. Cuando publica una noticia, notifica automáticamente a los tres canales registrados, sin depender de sus implementaciones concretas.
 
-Se añade `MIXTA` y sus productos concretos para `FACTURA` y `COMPRA`. Ejemplos:
-- `MIX_FAC_001.txt`
-- `MIX_COM_001.txt`
+La simulación principal reproduce los ejemplos del enunciado:
 
-**B. Incorporación del tipo PEDIDO a ENTRADA**
+- Reportero 1: «La bolsa ha caído».
+- Reportero 3: «El Real Madrid de nuevo gana la Champions».
 
-Se añade `PEDIDO` exclusivamente para la categoría `ENTRADA`. Ejemplo:
-- `ENT_PED_001.txt`
+### Ampliación de la ejecución
 
-La evolución incorpora la abstracción necesaria para crear pedidos y mantiene la restricción de que este tipo no está disponible para `SALIDA` ni `MIXTA`.
+Como prueba complementaria, se incorpora una segunda versión que permite publicar noticias desde los cuatro reporteros.
+
+Esta ampliación mantiene la misma estructura de Observer y permite comprobar que:
+
+- Los cuatro reporteros pueden publicar noticias.
+- Los tres canales reciben cada publicación.
+- Se generan cuatro publicaciones y doce notificaciones.
+- No es necesario modificar las clases de los observadores para ampliar la simulación.
 
 ## Diagramas UML
 
-Los diagramas se incluyen en dos formatos:
+El diagrama UML representa la estructura del patrón Observer y sus componentes principales:
 
-- **PNG:** imágenes con fondo transparente para insertar en el documento de entrega o consultar rápidamente.
-- **MDJ:** proyectos editables para abrir en **StarUML**.
+- Sujeto: `Reportero`.
+- Abstracción Observer: `Suscriptor`.
+- Observadores concretos: `CanalWeb`, `CanalTV` y `NotificacionApp`.
+- Objeto de información: `Noticia`.
+- Configuración del sistema: `SistemaNoticias`.
+
+Los diagramas se incluyen en formato **MDJ**, como proyectos editables para abrir en **StarUML 6.2.2**, y en formato **PNG** para consultar e incorporar al documento de entrega.
 
 ## Tecnologías y herramientas
 
 - **Python:** lenguaje utilizado para la implementación.
-- **StarUML:** elaboración y edición de diagramas UML.
+- **StarUML 6.2.2:** elaboración y edición de diagramas UML.
 - **Visual Studio Code:** entorno de desarrollo.
+- **Git y GitHub:** control de versiones y publicación del código fuente.
+
+## Ejecución del proyecto
+
+Se requiere Python 3 para ejecutar los archivos.
+
+**Implementación principal (ejemplos del enunciado):**
+
+```bash
+python sistema_noticias_observer_comentado.py
+```
+
+**Demostración ampliada (cuatro reporteros):**
+
+```bash
+python sistema_noticias_observer_todos_los_reporteros.py
+```
+
+Ambas versiones permiten comprobar la distribución de noticias hacia los tres canales mediante el patrón Observer.
